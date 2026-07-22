@@ -1,11 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
 <body>
-    
+<form action="/submit" method="POST">
+    <ul>
+        {% set counter = namespace(value=0) %}
+
+        {% for text in data_list %}
+            <li>
+                <!-- Используем counter.value и сразу увеличиваем его на 1 -->
+                <input type="checkbox" id="{{ text['ttl'] }}" name="{{ counter.value }}" value="{{ text['ttl'] }}">
+                {{ text['ttl'] }}
+                {% set counter.value = counter.value + 1 %}
+            </li>
+            
+            {% for subgrp in text['subgrp'] %}
+                <li>
+                    <input type="checkbox" id="{{ subgrp['ttl'] }}" name="{{ counter.value }}" value="{{ subgrp['ttl'] }}">
+                    {{ subgrp['ttl'] }}
+                    {% set counter.value = counter.value + 1 %}
+                </li>
+                
+                {% for link in subgrp['lnk'] %}
+                    <li>
+                        <input type="checkbox" id="{{ link['ttl'] }}" name="{{ counter.value }}" value="{{ link['ttl'] }}">
+                        {{ link['ttl'] }}
+                        {% set counter.value = counter.value + 1 %}
+                    </li>
+                {% endfor %}
+            {% endfor %}
+        {% endfor %}
+    </ul>
+    <input type="hidden" name="total_count" value="{{ counter.value }}">
+    <input type="submit" value="отправить">
+</form>
 </body>
 </html>

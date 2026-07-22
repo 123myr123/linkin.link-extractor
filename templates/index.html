@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>linkin.link website text extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+<div class="upload">
 <form action="/upload" method="POST" enctype="multipart/form-data">
-    <input type="file" name="file">
-    <input type="submit" value="Загрузить">
+    <div><input type="file" name="file" style="margin-bottom: 20px;margin-top: 10px;"></div>
+    <div><input type="submit" value="Загрузить" style="margin-bottom: 10px;"></div>
 </form>
-
+</div>
 </body>
 </html>

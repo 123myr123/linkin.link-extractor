@@ -52,7 +52,7 @@ def upload_file():
     if file:
         file.save(os.path.join(app.config['UPLOAD_FOLDER'], file.filename))
 
-    f = open('uploads/' +file.filename, 'r', encoding='utf-8'           )
+    f = open('uploads/' +file.filename, 'r', encoding='utf-8')
     data = json.load(f)
     return render_template("file.html", data_list = data)
 @app.route('/submit', methods=['POST'])

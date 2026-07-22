@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='file.css') }}">
+    <title>upload</title>
 </head>
 <body>
+    <h1>ВЫБЕРИТЕ КАТИГОРИИ ДЛЯ НЕ СКАЧИВАНИЯ</h1>
 <form action="/submit" method="POST">
     <ul>
         {% set counter = namespace(value=0) %}
-
         {% for text in data_list %}
         <li>
         <details>
@@ -40,7 +41,7 @@
         {% endfor %}
     </ul>
     <input type="hidden" name="total_count" value="{{ counter.value }}">
-    <input type="submit" value="отправить">
+    <input type="submit" value="отправить" style="margin-top: 2%; text-align: center;">
 </form>
 </body>
 </html>

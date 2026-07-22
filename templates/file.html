@@ -11,19 +11,21 @@
         {% set counter = namespace(value=0) %}
 
         {% for text in data_list %}
-            <li>
-                <!-- Используем counter.value и сразу увеличиваем его на 1 -->
-                <input type="checkbox" id="{{ text['ttl'] }}" name="{{ counter.value }}" value="{{ text['ttl'] }}">
-                {{ text['ttl'] }}
+        <li>
+        <details>
+                <summary><input type="checkbox" id="{{ text['ttl'] }}" name="{{ counter.value }}" value="{{ text['ttl'] }}">
+                {{ text['ttl'] }}</summary>
                 {% set counter.value = counter.value + 1 %}
-            </li>
-            
+                <ul>
             {% for subgrp in text['subgrp'] %}
                 <li>
+                    <details>
+                    <summary>
                     <input type="checkbox" id="{{ subgrp['ttl'] }}" name="{{ counter.value }}" value="{{ subgrp['ttl'] }}">
-                    {{ subgrp['ttl'] }}
+                    {{ subgrp['ttl'] }}</summary>
+                    <ol>
                     {% set counter.value = counter.value + 1 %}
-                </li>
+                
                 
                 {% for link in subgrp['lnk'] %}
                     <li>
@@ -32,7 +34,9 @@
                         {% set counter.value = counter.value + 1 %}
                     </li>
                 {% endfor %}
+                </ol></details></li>
             {% endfor %}
+        </ul></details></li>
         {% endfor %}
     </ul>
     <input type="hidden" name="total_count" value="{{ counter.value }}">

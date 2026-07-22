@@ -57,15 +57,11 @@ def upload_file():
     return render_template("file.html", data_list = data)
 @app.route('/submit', methods=['POST'])
 def test():
-    # Получаем финальное значение счетчика (по умолчанию 0, если что-то пошло не так)
     total_count = int(request.form.get('total_count', 0))
     
     selected_items = []
     
-    # Проходим циклом от 0 до total_count
     for i in range(total_count):
-        # Чекбоксы отправляют данные, только если они отмечены
-        # Имя каждого инпута — это строковое представление числа (например, '0', '1', '2')
         val = request.form.get(str(i))
         if val:
             selected_items.append(val)
@@ -73,7 +69,7 @@ def test():
     # Теперь в selected_items лежат value всех отмеченных чекбоксов
     print(f"Всего элементов было: {total_count}")
     print(f"Выбранные элементы: {selected_items}")
-    with open("links.json",'r', encoding='utf-8') as file:
+    with open("uploads/links.json",'r', encoding='utf-8') as file:
         data = json.load(file)
     for text in data:
         for subgrp in text['subgrp']:

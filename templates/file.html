@@ -8,7 +8,7 @@
 </head>
 <body>
     <h1>ВЫБЕРИТЕ КАТИГОРИИ ДЛЯ НЕ СКАЧИВАНИЯ</h1>
-<form action="/submit" method="POST">
+<form action="/submit" method="POST" style="margin-left: 10%;">
     <ul>
         {% set counter = namespace(value=0) %}
         {% for text in data_list %}
@@ -41,7 +41,7 @@
         {% endfor %}
     </ul>
     <input type="hidden" name="total_count" value="{{ counter.value }}">
-    <input type="submit" value="отправить" style="margin-top: 2%; text-align: center;">
+    <input type="submit" value="отправить" style="margin-top: 2%; text-align: center;" class="btn">
 </form>
 </body>
 </html>

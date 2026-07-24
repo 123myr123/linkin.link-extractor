@@ -1,12 +1,27 @@
 body{
-    background-color: rgb(38, 34, 34);
     text-align: center;
-    margin: 20%;
+    margin-top: 20%;
+    margin-left: 30%;
 }
 .upload{
     display: flex;
     flex-direction: column;
-    background-color: rgb(251, 251, 251);
-    border-radius: 20px;
+    border: 4mm ridge rgba(50, 144, 220, 0.626);
+    border-radius: 1%;
     width: 50%;
+}
+.btn {
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    background: #0B63F6;
+    box-shadow: 0 5px 0 #003CC5;
+}
+
+.btn:hover {
+    background: #003CC5;
+    box-shadow: none;
+    position: relative;
+    top: 5px;
 }

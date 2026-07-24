@@ -1,4 +1,20 @@
 body{
-    margin-left: 30%;
+    margin-left: 25%;
     margin-top: 5%;
+}
+.btn {
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    background: #0B63F6;
+    box-shadow: 0 5px 0 #003CC5;
+    margin-left: 6%;
+}
+
+.btn:hover {
+    background: #003CC5;
+    box-shadow: none;
+    position: relative;
+    top: 5px;
 }
